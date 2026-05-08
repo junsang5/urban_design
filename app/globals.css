@@ -1,0 +1,81 @@
+@import url('https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@latest/packages/wanted-sans/fonts/webfonts/static/split/WantedSans.min.css');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f5f2ec;
+  --fg: #2e2a26;
+  --muted: #8a807a;
+  --accent: #dc5f50;
+  --amber: #e6aa64;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  margin: 0;
+  padding: 0;
+  font-family: 'Wanted Sans', 'Pretendard', system-ui, sans-serif;
+  font-feature-settings: 'ss01', 'ss02';
+  letter-spacing: -0.02em;
+}
+
+* { box-sizing: border-box; }
+
+.maplibregl-ctrl-logo,
+.maplibregl-ctrl-attrib {
+  display: none !important;
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.10), transparent);
+  height: 1px;
+  width: 100%;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+@keyframes pulse-crimson {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+.animate-pulse-crimson { animation: pulse-crimson 2.4s ease-in-out infinite; }
+
+/* ─────────── A3 포스터 인쇄 전용 ─────────── */
+.poster-page { background: #dad5cc; padding: 40px 0; }
+
+@media print {
+  @page {
+    size: A3 portrait;
+    margin: 0;
+  }
+  html, body {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .poster-page {
+    background: #fff !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+  .poster-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+    width: 297mm !important;
+    height: 420mm !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  /* deck.gl / maplibre canvas 는 인쇄 시에도 그대로 나오게 */
+  canvas { max-width: 100% !important; max-height: 100% !important; }
+  .print-hide { display: none !important; }
+}

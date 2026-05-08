@@ -1,0 +1,37 @@
+{
+  "name": "anam-mapping",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@deck.gl/aggregation-layers": "^9.0.35",
+    "@deck.gl/core": "^9.0.35",
+    "@deck.gl/geo-layers": "^9.0.35",
+    "@deck.gl/layers": "^9.0.35",
+    "@deck.gl/mapbox": "^9.0.35",
+    "clsx": "^2.1.1",
+    "d3": "^7.9.0",
+    "d3-scale-chromatic": "^3.1.0",
+    "deck.gl": "^9.0.35",
+    "maplibre-gl": "^4.7.1",
+    "next": "14.2.15",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.3",
+    "@types/node": "20.14.11",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.39",
+    "puppeteer": "^24.42.0",
+    "tailwindcss": "^3.4.6",
+    "typescript": "5.5.3"
+  }
+}
